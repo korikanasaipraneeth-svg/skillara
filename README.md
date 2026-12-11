@@ -1,5 +1,9 @@
 # Skillara — Dream. Apply. Grow.
 
+<p align="center">
+  <img src="public/career-illustration.png" alt="Skillara Career & Recruitment Platform" width="680" />
+</p>
+
 A modern, full-stack career, recruitment, and technical assessment platform connecting **Candidates**, **Companies**, and **Platform Administrators** with real-time cross-tab synchronization, live coding workspaces, and integrated developer profiles.
 
 ---
@@ -108,13 +112,21 @@ cp .env.example .env
 
 ---
 
-## Demo Accounts
+## Visual Showcase
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Admin** | `admin@anusri.dev` | `AnusriAdmin#2026` |
-| **Candidate** | `candidate@anusri.dev` | `AnusriCandidate#2026` |
-| **Company** | `company@anusri.dev` | `AnusriCompany#2026` |
+| Career & Talent Experience | Editorial Auth & Onboarding |
+| :---: | :---: |
+| <img src="public/career-illustration.png" alt="Career Illustration" width="340" /> | <img src="public/images/auth-editorial-3d.jpg" alt="Auth Editorial 3D" width="340" /> |
+
+### Coding & Streak Achievement Badges
+<p align="center">
+  <img src="public/badges/bronze.jpg" alt="Bronze Badge" width="84" />
+  <img src="public/badges/silver.jpg" alt="Silver Badge" width="84" />
+  <img src="public/badges/gold.jpg" alt="Gold Badge" width="84" />
+  <img src="public/badges/diamond.jpg" alt="Diamond Badge" width="84" />
+  <img src="public/badges/master.jpg" alt="Master Badge" width="84" />
+  <img src="public/badges/elite.jpg" alt="Elite Badge" width="84" />
+</p>
 
 ---
 
