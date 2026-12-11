@@ -1,4 +1,5 @@
 import express from 'express';
+import path from 'node:path';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import integrationsRouter from './routes/integrations.ts';
@@ -86,15 +87,26 @@ app.post('/api/auth/logout', (_req, res) => {
 app.use('/api/integrations', integrationsRouter);
 app.use('/api/coding', codingRouter);
 
+// Serve built frontend static files in production
+const distDir = path.join(process.cwd(), 'dist');
+app.use(express.static(distDir));
+app.get('/{*splat}', (_req, res) => {
+  res.sendFile(path.join(distDir, 'index.html'));
+});
+
 async function startServer() {
-  const dbMode = await initDatabase();
-  console.log(`PostgreSQL connected (mode: ${dbMode})`);
-  await runMigrations();
-  await initRedis();
-  await seedCodingQuestionsIfEmpty();
+  try {
+    const dbMode = await initDatabase();
+    console.log(`PostgreSQL connected (mode: ${dbMode})`);
+    await runMigrations();
+    await initRedis();
+    await seedCodingQuestionsIfEmpty();
+  } catch (err) {
+    console.warn('Database/Redis unavailable, starting in frontend-only mode:', (err as Error).message);
+  }
 
   app.listen(PORT, () => {
-    console.log(`Skillara Integrations API listening on http://localhost:${PORT}`);
+    console.log(`Skillara server listening on port ${PORT}`);
     if (process.env.ENABLE_SYNC_LOOP !== 'false') {
       ProfileSyncService.startScheduledSyncLoop();
     }
